@@ -1,0 +1,43 @@
+{
+  "model": "yolo11n.pt",
+  "split": "test",
+  "num_images": 148,
+  "conf": 0.25,
+  "imgsz_low": 640,
+  "imgsz_high": 1280,
+  "iou_thresholds": {
+    "person": 0.5,
+    "ball": 0.3
+  },
+  "generated_utc": "2026-11-28T05:54:10+00:00",
+  "person": {
+    "gt": 1947,
+    "hit_low": 1734,
+    "hit_high": 1724,
+    "fixed": 79,
+    "introduced": 89,
+    "miss_both": 134,
+    "hit_both": 1645,
+    "fp_low": 189,
+    "fp_high": 458,
+    "recall_low": 0.8906,
+    "recall_high": 0.8855,
+    "misses_low": 213,
+    "pct_of_low_misses_fixed": 0.3709
+  },
+  "ball": {
+    "gt": 115,
+    "hit_low": 21,
+    "hit_high": 27,
+    "fixed": 17,
+    "introduced": 11,
+    "miss_both": 77,
+    "hit_both": 10,
+    "fp_low": 6,
+    "fp_high": 16,
+    "recall_low": 0.1826,
+    "recall_high": 0.2348,
+    "misses_low": 94,
+    "pct_of_low_misses_fixed": 0.1809
+  }
+}
