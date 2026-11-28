@@ -63,10 +63,29 @@ false-positive cost. Fine-tuning or tracking (not resolution) would be the next
 thing to try for the occlusion-dominated person misses — consistent with our
 proposal's "the other way" branch.
 
+## Held-out test split — the same story holds
+
+Re-run once on the untouched **test** split (148 images,
+`results/resolution_compare_test.json`). The numbers and the conclusion match the
+dev split:
+
+| Metric | Person | Ball |
+|--------|-------:|-----:|
+| Ground-truth boxes | 1947 | 115 |
+| Recall @640 | 89.1% | 18.3% |
+| Recall @1280 | 88.5% | **23.5%** |
+| Misses fixed @1280 | 79 (37.1%) | 17 (18.1%) |
+| Misses introduced @1280 | 89 | 11 |
+| False positives @640 → @1280 | 189 → 458 | 6 → 16 |
+
+Same three findings as dev: the ball improves with resolution (+5.2 pts), the
+person does not (−0.6 pt), and false positives roughly double/triple at 1280. The
+result is not an artifact of the dev split. (Reminder from `LEAKAGE.md`: ~10% of
+test images have a near-duplicate in dev, so these test figures are slightly
+optimistic but not materially different from dev.)
+
 ## Caveats
 
-- Measured on the **dev/valid** split only. The held-out **test** split is still to
-  be run once, after categories + thresholds are frozen (see HANDOFF "next steps").
 - "Fixed / introduced" is computed per ground-truth box via IoU matching, so a box
   that is found at both resolutions but with a slightly different detection still
   counts as a hit at both — we track *whether* each object was found, not detection
