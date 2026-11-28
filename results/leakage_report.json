@@ -1,0 +1,130 @@
+{
+  "splits": {
+    "train": {
+      "n_images": 1190,
+      "n_with_frame_id": 1190,
+      "frame_min": 140,
+      "frame_max": 149660,
+      "median_step_within_split": 70
+    },
+    "valid": {
+      "n_images": 149,
+      "n_with_frame_id": 149,
+      "frame_min": 1330,
+      "frame_max": 147280,
+      "median_step_within_split": 70
+    },
+    "test": {
+      "n_images": 148,
+      "n_with_frame_id": 148,
+      "frame_min": 2450,
+      "frame_max": 91700,
+      "median_step_within_split": 280
+    }
+  },
+  "frame_adjacency": {
+    "valid": {
+      "min_gap_to_other_split": 70,
+      "median_gap_to_other_split": 980,
+      "num_within_30_frames": 0,
+      "examples_within_30": []
+    },
+    "test": {
+      "min_gap_to_other_split": 70,
+      "median_gap_to_other_split": 70,
+      "num_within_30_frames": 0,
+      "examples_within_30": []
+    }
+  },
+  "visual_duplicates": {
+    "dhash_hamming_threshold": 6,
+    "total_cross_split_dup_pairs": 194,
+    "pairs_by_split_pair": {
+      "test-train": 116,
+      "test-valid": 16,
+      "train-valid": 62
+    },
+    "affected_image_counts": {
+      "train": 153,
+      "valid": 35,
+      "test": 65
+    },
+    "examples": [
+      {
+        "hamming": 1,
+        "a": "train/frame_4760_jpg.rf.470682751ba1a86f4e97ee9fb5ec6843.jpg",
+        "b": "test/frame_40740_jpg.rf.be7ce65da35b4d63a5a03bb517b0d3d5.jpg"
+      },
+      {
+        "hamming": 1,
+        "a": "valid/frame_139860_jpg.rf.a6c36b4f5f239cce6165969adb6564af.jpg",
+        "b": "test/frame_84490_jpg.rf.3f7d71de62e9dcc92031b3b17606befa.jpg"
+      },
+      {
+        "hamming": 2,
+        "a": "train/frame_22190_jpg.rf.90bc2ac8f206700c509e78e3089ebca8.jpg",
+        "b": "test/frame_8120_jpg.rf.81b149ce7848079daf1a480004859591.jpg"
+      },
+      {
+        "hamming": 2,
+        "a": "train/frame_43890_jpg.rf.216e335b144a5cd3e96725472ad74a76.jpg",
+        "b": "test/frame_8120_jpg.rf.81b149ce7848079daf1a480004859591.jpg"
+      },
+      {
+        "hamming": 2,
+        "a": "train/frame_63560_jpg.rf.dccd9a337a0c5d42d8245f277e3022ec.jpg",
+        "b": "test/frame_63700_jpg.rf.1486b93336b89d23aa0f34ae8b5b3d25.jpg"
+      },
+      {
+        "hamming": 2,
+        "a": "train/frame_63630_jpg.rf.119528107b0241593361e54898182fb7.jpg",
+        "b": "test/frame_63700_jpg.rf.1486b93336b89d23aa0f34ae8b5b3d25.jpg"
+      },
+      {
+        "hamming": 2,
+        "a": "valid/frame_139860_jpg.rf.a6c36b4f5f239cce6165969adb6564af.jpg",
+        "b": "test/frame_84630_jpg.rf.92d44482a68dda021af9211f272f742d.jpg"
+      },
+      {
+        "hamming": 2,
+        "a": "valid/frame_141400_jpg.rf.28a7819a6f266d89e6916d327277bf0a.jpg",
+        "b": "test/frame_31920_jpg.rf.74b7a9f2f8ddb2c2e19223f13c4cd329.jpg"
+      },
+      {
+        "hamming": 3,
+        "a": "train/frame_0700_jpg.rf.372059fbe2fdd7b8640ca54893f98241.jpg",
+        "b": "valid/frame_145530_jpg.rf.317f66ae231fa997548d915f7a27fc9a.jpg"
+      },
+      {
+        "hamming": 3,
+        "a": "train/frame_105840_jpg.rf.af2538a0d609ca0b63635cf30df31713.jpg",
+        "b": "valid/frame_135030_jpg.rf.85188f13a1fb53b0f28877f4857961f9.jpg"
+      },
+      {
+        "hamming": 3,
+        "a": "train/frame_124880_jpg.rf.c159f710dff57e8bd5078caa3e507cd6.jpg",
+        "b": "test/frame_31920_jpg.rf.74b7a9f2f8ddb2c2e19223f13c4cd329.jpg"
+      },
+      {
+        "hamming": 3,
+        "a": "train/frame_147140_jpg.rf.d3caf7f41bb3229d22524a658a012bef.jpg",
+        "b": "valid/frame_147280_jpg.rf.c2dda43aa3cdfe524d157cf8fd419908.jpg"
+      },
+      {
+        "hamming": 3,
+        "a": "train/frame_18410_jpg.rf.178ca8cfb3c34183374e27b758f823f9.jpg",
+        "b": "test/frame_27160_jpg.rf.b610768bde28c9f9cb166f123d23cde3.jpg"
+      },
+      {
+        "hamming": 3,
+        "a": "train/frame_3080_jpg.rf.a91f51046d9c69b785d128b056068839.jpg",
+        "b": "valid/frame_145670_jpg.rf.96df80f22b88eca7c3a22554d78f72a0.jpg"
+      },
+      {
+        "hamming": 3,
+        "a": "train/frame_31850_jpg.rf.8e69df5796269f0f82f9aee6ed68b6ff.jpg",
+        "b": "test/frame_33250_jpg.rf.f2187aa2c5b3518194a4e3b314950548.jpg"
+      }
+    ]
+  }
+}
