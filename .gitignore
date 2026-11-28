@@ -14,6 +14,10 @@ venv/
 # Ultralytics prediction runs
 runs/
 
+# Regenerable error crops / montage images (recreate with dump_errors.py + make_montage.py)
+results/**/crops/
+results/**/montage/
+
 annotated-CS117_proposal_soccer.pdf
 cs117_checkin_guidelines.pdf
 checkin_template.pptx

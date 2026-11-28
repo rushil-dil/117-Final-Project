@@ -1,0 +1,10 @@
+category,count,percent,person,ball,example_frame
+occluded_player,41,27.3,41,0,frame_132160_jpg.rf.200f3a8b0ee6b8af0fcf8adae2a586e0.jpg
+tiny_ball,20,13.3,0,20,frame_131880_jpg.rf.3404a39f5fc64fa548097a0d2792a9ad.jpg
+fp_unlabeled_person,56,37.3,56,0,frame_131810_jpg.rf.c644c671600433410278ad7bf0dbccfe.jpg
+fp_duplicate_player,15,10.0,15,0,frame_132020_jpg.rf.58e4dc9c77ba6f8b247367254f93bc36.jpg
+other_miss,9,6.0,9,0,frame_132370_jpg.rf.3a39cd5eb3fa0f8d7a714310dd19a784.jpg
+ball_occluded,3,2.0,0,3,frame_134960_jpg.rf.c498c9602ef8e572a8df28d8b86e8425.jpg
+fp_other,5,3.3,4,1,frame_139930_jpg.rf.0c35495370b03ac269103c04cb2f01af.jpg
+distant_player,1,0.7,1,0,frame_133070_jpg.rf.650e4269fc7132eb283e49bd173b50ce.jpg
+TOTAL,150,100.0,,,
