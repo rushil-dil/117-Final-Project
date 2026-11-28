@@ -24,3 +24,4 @@ checkin_template.pptx
 # Regenerable error crops / montage images (recreate with dump_errors.py + make_montage.py)
 results/**/crops/
 results/**/montage/
+results/**/review/
