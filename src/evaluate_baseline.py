@@ -33,7 +33,10 @@ import yaml
 from ultralytics import YOLO
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_DATA = REPO_ROOT / "datasets" / "football-players-ball-ojdzs"
+# Full Roboflow download if present, else the committed valid/test copy in
+# data/sample/ (CC BY 4.0), so experiments run from a fresh clone with no API key.
+_FULL_DATA = REPO_ROOT / "datasets" / "football-players-ball-ojdzs"
+DEFAULT_DATA = _FULL_DATA if _FULL_DATA.exists() else REPO_ROOT / "data" / "sample"
 
 # COCO class ids produced by yolo11n.pt that we care about.
 COCO_PERSON = 0

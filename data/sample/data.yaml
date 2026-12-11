@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 3
+names: ['ball', 'player', 'referee']
+
+roboflow:
+  workspace: new-workspace-4dtyu
+  project: football-players-ball-ojdzs-s4i2s
+  version: 2
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/new-workspace-4dtyu/football-players-ball-ojdzs-s4i2s/dataset/2

@@ -1,0 +1,23 @@
+{
+  "counts": {
+    "train": 1190,
+    "valid": 149,
+    "test": 148
+  },
+  "near_dup_threshold_bits": 10,
+  "hash_bits": 256,
+  "valid": {
+    "shared_source_names_with_train": 0,
+    "near_duplicates_of_train": 0,
+    "near_duplicate_fraction": 0.0,
+    "nearest_train_distance_median": 68.0
+  },
+  "test": {
+    "shared_source_names_with_train": 0,
+    "near_duplicates_of_train": 0,
+    "near_duplicate_fraction": 0.0,
+    "nearest_train_distance_median": 62.0
+  },
+  "valid_vs_test_near_duplicates": 0,
+  "shared_source_names_valid_test": 0
+}

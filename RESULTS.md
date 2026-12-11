@@ -1,4 +1,11 @@
-# Results summary — CS117 Team 7 (read this to build the slides)
+# Results summary — CS117 Team 7 (pipeline B, supplementary)
+
+> **Note (added after grading):** this file summarizes *pipeline B*, a parallel
+> analysis. The final slides were built from *pipeline A* (`src/analyze_errors.py`,
+> `src/make_figures.py`). See the Results table in `README.md` for every slide
+> number and its source. Both pipelines give the same recall and fixed/introduced
+> counts. They differ in the taxonomy (manual sample of 150 here, rule-based on all
+> misses on the slides) and in the leakage check.
 
 _One-page summary of every measured result. Detail lives in `TAXONOMY.md`,
 `RESOLUTION.md`, `LEAKAGE.md`; raw numbers in `results/`. All measured with
