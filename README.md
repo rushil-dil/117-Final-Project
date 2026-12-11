@@ -49,19 +49,20 @@ No third-party code is copied into this repository, so there is no `third_party/
 
 **AI tools.** We used **Claude Code** (Anthropic), <https://claude.com/claude-code>.
 The team chose the method, settings and categories, and checked outputs. One example,
-also reported at check-in: Claude Code's first class mapping silently dropped a
-candidate dataset's person classes and gave a near-0% recall. We caught it by reading
-the dataset's `data.yaml`, and switched to the keyword-based mapping now in
-`evaluate_baseline.py`.
+reported at check-in: on the first dataset, ball recall came back 0% and Claude said
+it was a pipeline bug in the `ball` → `sports ball` mapping. We checked the mapping
+ourselves and it was correct. The highest `sports ball` confidence on any image was
+0.123, below our 0.25 threshold, so the ball was simply too small. That is why we
+switched datasets.
 
-| AI-written (substantially, by Claude Code) | What it did |
+| File | How Claude / Claude Code was used |
 |------|-------------|
-| `src/evaluate_baseline.py` | Wrote and debugged the inference, IoU-matching and recall code, and the class mapping. Disclosed at check-in. |
-| `scripts/download_data.py` | Automated the Roboflow download. Disclosed at check-in. |
-| `src/dump_errors.py` | Wrote the error-dumping and cropping script. |
-| `src/compare_resolution.py` | Wrote the 640 vs 1280 per-box comparison. |
-| `src/significance.py` | Wrote the McNemar test, added after grading. |
-| `README.md`, `RESULTS.md`, `TAXONOMY.md`, `RESOLUTION.md`, `LEAKAGE.md` | Drafted the documentation, which the team edited. |
+| `src/evaluate_baseline.py` | Written by Aditya. Claude was used to fix and debug it (check-in item 6). |
+| `scripts/download_data.py` | Assisted: helped automate the Roboflow download and class mapping. |
+| `src/dump_errors.py` | Substantially written by Claude Code (error dumping and cropping). |
+| `src/compare_resolution.py` | Substantially written by Claude Code (640 vs 1280 per-box comparison). |
+| `src/significance.py` | Substantially written by Claude Code (McNemar test, added after grading). |
+| `README.md`, `RESULTS.md`, `TAXONOMY.md`, `RESOLUTION.md`, `LEAKAGE.md` | Drafted by Claude Code, then edited by the team. |
 | Error-category labels in `scripts/apply_labels.py` | Claude assigned the 150 category labels by reviewing each crop against the definitions in `TAXONOMY.md`. The planned human re-labeling check (two members re-labeling ~30 crops) was not completed, so treat Table 1 as an AI-assisted first pass. |
 
 Written by the team without substantial AI code: `src/recall_by_size.py`,
