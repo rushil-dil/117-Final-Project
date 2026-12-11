@@ -1,72 +1,159 @@
-# CS117 Final Project — Team 7
-
-**Question:** What mistakes does YOLO11n make when detecting people and the ball in
-soccer footage, how common is each type of error, and does increasing the input
-resolution reduce the most common type?
+# CS117 Final Project — Team 7: Where does YOLO11n fail on soccer footage?
 
 Members: Aditya Jain, Michelle Makhija, Rushil Dileep, Varun Mehul Nanavati
 
-**Archetype:** 5 — failure taxonomy (idea-bank #22). We run a pretrained detector
-as-is (no training), measure where it fails, and group the failures by type.
+## Summary
 
-## Setup
+We ask what mistakes a pretrained YOLO11n detector makes on soccer footage, how
+common each type is, and whether raising the input resolution reduces the most
+common one. We run the COCO-pretrained model with no training, match its detections
+to ground truth, sort a seeded random sample of 150 of the 771 dev-split errors into
+a non-overlapping error taxonomy, and rerun every image at 1280 instead of 640.
+YOLO11n finds people well (85.7% dev / 89.1% held-out test recall) but misses most
+balls (20.0% / 18.3%). Going to 1280 raises ball recall to 28.3% / 23.5%, but the
+gain is not statistically significant (exact McNemar p = 0.14 / 0.34), and it
+doubles person false positives.
+
+## Code map
+
+Every file below is ours. Some were written with Claude Code; "Borrowed code,
+models, and data" lists which ones, and what we used from outside.
+
+| Path | What it does |
+|------|--------------|
+| `src/evaluate_baseline.py` | Runs YOLO11n on a split, merges player/referee/keeper into `person`, greedy IoU matching (0.5 person / 0.3 ball), writes recall, miss and false-positive counts to JSON. The other `src/` scripts import its matching code. |
+| `src/dump_errors.py` | Reruns the baseline and saves every error (miss or false positive) as an image crop plus a row in `errors.csv`. |
+| `src/compare_resolution.py` | Runs every image at imgsz 640 and 1280 and records, per ground-truth box, whether it was matched at each. Reports misses fixed, misses introduced, missed at both, and false positives at each resolution (Table 2). |
+| `src/recall_by_size.py` | Bins ground-truth boxes by pixel height, computes recall per bin, class and resolution, and draws the recall-vs-size plot. Also writes the per-box CSV used by `significance.py`. |
+| `src/significance.py` | Exact McNemar test of the 640 → 1280 recall change, plus 95% Wilson intervals for recall. Reads the saved per-box CSV, so it needs no dataset or model. |
+| `scripts/download_data.py` | Downloads the Roboflow dataset in YOLOv8 format into `datasets/` (git-ignored). |
+| `scripts/make_montage.py` | Draws the seeded random sample of 150 errors (seed 117) and tiles their crops into review pages; writes `sample.csv`. |
+| `scripts/apply_labels.py` | Holds the category label for each of the 150 sampled errors; writes `labeled_sample.csv` and the Table 1 tally `taxonomy_counts.csv`. |
+| `scripts/make_labeled_montage.py` | Renders the sampled crops captioned with their assigned category, for human review of the labels. |
+| `scripts/check_leakage.py` | Checks the train/valid/test split for near-duplicate frames (frame-index adjacency and 8×8 dHash). |
+| `results/` | Saved outputs behind every reported result (see the Results table). |
+| `RESULTS.md`, `TAXONOMY.md`, `RESOLUTION.md`, `LEAKAGE.md` | Write-ups of each result: one-page summary, taxonomy definitions and priority rule, resolution analysis, leakage analysis. |
+
+## Borrowed code, models, and data
+
+| What | Link | How we used it |
+|------|------|----------------|
+| YOLO11n pretrained weights (`yolo11n.pt`, COCO) | <https://docs.ultralytics.com/models/yolo11/> | The detector we evaluate, used as-is with no fine-tuning. Ultralytics downloads the weights automatically on first run. We use COCO class 0 (`person`) and 32 (`sports ball`). |
+| Ultralytics library | <https://github.com/ultralytics/ultralytics> | Model loading and inference (`YOLO(...).predict`). Installed from pip, not modified. |
+| Soccer dataset: `football-players-ball-ojdzs-s4i2s`, v2 (Roboflow Universe) | <https://universe.roboflow.com/new-workspace-4dtyu/football-players-ball-ojdzs-s4i2s> | Images and ground-truth boxes for all experiments. We use only `valid` (dev) and `test`; `train` is unused because we do not train. |
+| Roboflow Python SDK | <https://github.com/roboflow/roboflow-python> | Used by `scripts/download_data.py` to download the dataset. Not modified. |
+| Okabe-Ito colour-blind-safe palette | <https://jfly.uni-koeln.de/color/> | Line colours in the recall-vs-size plot. |
+| Earlier dataset (dropped): `football-players-detection-3zvbc` | <https://universe.roboflow.com/roboflow-jvuqo/football-players-detection-3zvbc> | Used only for the proposal-era run that motivated switching datasets (see "Why we switched datasets"). No results from it are in `results/`. |
+
+No third-party code is copied into this repository, so there is no `third_party/`.
+
+**AI tools.** We used **Claude Code** (Anthropic), <https://claude.com/claude-code>.
+The team chose the method, settings and categories, and checked outputs. One example,
+also reported at check-in: Claude Code's first class mapping silently dropped a
+candidate dataset's person classes and gave a near-0% recall. We caught it by reading
+the dataset's `data.yaml`, and switched to the keyword-based mapping now in
+`evaluate_baseline.py`.
+
+| AI-written (substantially, by Claude Code) | What it did |
+|------|-------------|
+| `src/evaluate_baseline.py` | Wrote and debugged the inference, IoU-matching and recall code, and the class mapping. Disclosed at check-in. |
+| `scripts/download_data.py` | Automated the Roboflow download. Disclosed at check-in. |
+| `src/dump_errors.py` | Wrote the error-dumping and cropping script. |
+| `src/compare_resolution.py` | Wrote the 640 vs 1280 per-box comparison. |
+| `src/significance.py` | Wrote the McNemar test, added after grading. |
+| `README.md`, `RESULTS.md`, `TAXONOMY.md`, `RESOLUTION.md`, `LEAKAGE.md` | Drafted the documentation, which the team edited. |
+| Error-category labels in `scripts/apply_labels.py` | Claude assigned the 150 category labels by reviewing each crop against the definitions in `TAXONOMY.md`. The planned human re-labeling check (two members re-labeling ~30 crops) was not completed, so treat Table 1 as an AI-assisted first pass. |
+
+Written by the team without substantial AI code: `src/recall_by_size.py`,
+`scripts/make_montage.py`, `scripts/make_labeled_montage.py`,
+`scripts/check_leakage.py`, and the code (not the labels) of `scripts/apply_labels.py`.
+
+## Setup and experiments
+
+Tested with Python 3.12 on macOS, CPU only.
 
 ```bash
-pip install -r requirements.txt
+git clone https://github.com/rushil-dil/117-Final-Project.git
+cd 117-Final-Project
+python3 -m pip install -r requirements.txt
 ```
 
-Use `python3` (the framework Python). On our machine `python` points at an
-anaconda install that does not have `ultralytics`/`roboflow`.
-
-## Data
-
-Public dataset: Roboflow Universe
-`new-workspace-4dtyu/football-players-ball-ojdzs-s4i2s` (v2, YOLOv8 format).
-A free Roboflow API key is required to download it.
+**Data.** The dataset is public on Roboflow Universe, but Roboflow requires a free
+account and API key to download it (no plain public link is available). Sign up at
+<https://app.roboflow.com>, copy your key from Settings → API Keys, then:
 
 ```bash
 ROBOFLOW_API_KEY=your_key python3 scripts/download_data.py
 ```
 
-This writes to `datasets/football-players-ball-ojdzs/` (git-ignored).
+This writes `datasets/football-players-ball-ojdzs/` (149 valid, 148 test, 1190
+train images). `yolo11n.pt` (about 5 MB) downloads automatically on first use.
 
-| Split | Images |
-|-------|--------|
-| train | 1190 |
-| valid (dev) | 149 |
-| test (held out) | 148 |
-
-Classes: `ball`, `player`, `referee`. We merge `player`/`referee` (and `keeper`,
-if present in a dataset) into **person** and keep `ball` separate.
-
-## Baseline (YOLO11n @ imgsz 640, conf 0.25)
-
-Runs pretrained `yolo11n.pt` and measures recall + false positives for two merged
-classes — `person` (COCO class 0) and `ball` (COCO class 32, "sports ball"). A
-label matches a detection at IoU >= 0.5 (person) / >= 0.3 (ball); unmatched labels
-are misses, unmatched detections are false positives.
+**Experiments.** Each command runs on its own; outputs go to `results/`. Each split has about
+150 images, so no reduced "quick" version is needed.
 
 ```bash
+# 1. Baseline recall (imgsz 640)
 python3 src/evaluate_baseline.py --split valid --out results/baseline_valid_ojdzs.json
+
+# 2. Error taxonomy (Table 1): dump all errors, sample 150, apply labels
+python3 src/dump_errors.py --split valid
+python3 scripts/make_montage.py --errors results/errors_valid_640 --sample 150 --seed 117
+python3 scripts/apply_labels.py
+
+# 3. Resolution comparison 640 vs 1280 (Table 2), dev then held-out test
+python3 src/compare_resolution.py --split valid --out results/resolution_compare_valid.json
+python3 src/compare_resolution.py --split test  --out results/resolution_compare_test.json
+
+# 4. Recall vs object size (plot + per-box CSV)
+python3 src/recall_by_size.py --split valid
+python3 src/recall_by_size.py --split test
+
+# 5. Significance of the 640 -> 1280 change (no dataset needed; reads step 4's CSV)
+python3 src/significance.py --split valid
+python3 src/significance.py --split test
+
+# 6. Train/valid/test leakage check
+python3 scripts/check_leakage.py
 ```
 
-Measured numbers are written to `results/`.
+Image crops and montage pages are git-ignored because they are regenerable. Every
+numeric output and both plots are committed.
 
 ## Results
 
-Measured on the `valid` (dev) split, 149 images, `yolo11n.pt`, imgsz 640, conf 0.25.
-Full numbers: [`results/baseline_valid_ojdzs.json`](results/baseline_valid_ojdzs.json).
+Slide numbers follow the presenter assignments in `CONTRIBUTIONS.md`.
 
-| Run | Split | Images | imgsz | person recall | ball recall |
-|-----|-------|--------|-------|---------------|-------------|
-| Baseline | valid | 149 | 640 | **85.7%** | **20.0%** |
+| Result (slide) | Value | Produced by | Saved output |
+|----------------|-------|-------------|--------------|
+| Baseline recall, dev (slide 3; also check-in 2b) | person 85.7% (1599/1867), ball 20.0% (24/120); FPs 404 / 3 | `python3 src/evaluate_baseline.py --split valid` | `results/baseline_valid_ojdzs.json` |
+| Baseline recall, held-out test (slide 7) | person 89.1%, ball 18.3% | `python3 src/compare_resolution.py --split test` (`recall_low`) | `results/resolution_compare_test.json` |
+| Total dev errors (slides 3, 5) | 771 = 268 + 404 person, 96 + 3 ball | `python3 src/dump_errors.py --split valid` | `results/errors_valid_640/errors.csv` |
+| Table 1: error taxonomy, 150 sampled errors (slides 5, 6) | fp_unlabeled_person 37%, occluded_player 27%, tiny_ball 13%, fp_duplicate_player 10%, other 13% | `make_montage.py --sample 150 --seed 117`, then `apply_labels.py` | `results/errors_valid_640/taxonomy_counts.csv`, `labeled_sample.csv`, `sample.csv` |
+| Table 2: 640 vs 1280, dev (slide 6) | ball 20.0% → 28.3% (24 fixed, 14 introduced); person 85.7% → 85.8% (96 / 93); FPs 404 → 825 person, 3 → 21 ball | `python3 src/compare_resolution.py --split valid` | `results/resolution_compare_valid.json` |
+| Table 2: 640 vs 1280, held-out test (slide 7) | ball 18.3% → 23.5% (17 / 11); person 89.1% → 88.5% (79 / 89); FPs 189 → 458, 6 → 16 | `python3 src/compare_resolution.py --split test` | `results/resolution_compare_test.json` |
+| Statistical significance of 640 → 1280 (slide 7) | Exact McNemar: ball p = 0.143 dev / 0.345 test; person p = 0.884 / 0.488. None significant at 0.05. | `python3 src/significance.py --split valid` (and `--split test`) | `results/significance_valid.json`, `results/significance_test.json` |
+| Persistent errors, missed at both resolutions (slide 8) | dev: 172 person, 72 ball; test: 134 person, 77 ball | `python3 src/compare_resolution.py --split {valid,test}` (`miss_both`) | `results/resolution_compare_{valid,test}.json` |
+| Figure: recall vs object height | person 68.7% at 30–45 px → 93.6% at 90+ px; ball boxes all under 30 px | `python3 src/recall_by_size.py --split valid` (and `--split test`) | `results/recall_by_size_valid.png`, `.csv`, `.boxes.csv` (and `_test`) |
+| Leakage check (limitations, slide 9) | One match, random frame split; 16 valid↔test near-duplicate pairs (15 of 148 test images) | `python3 scripts/check_leakage.py` | `results/leakage_report.json` |
 
-- Person: 1599/1867 matched, 268 misses, 404 false positives.
-- Ball: 24/120 matched, 96 misses, 3 false positives — the "tiny ball" failure,
-  measured: even on closer-range footage the pretrained model finds only 1 in 5
-  balls.
+**What the results mean**
+- **The ball is the real failure.** About 80% of balls are missed, and nearly every
+  ball is under 20 px tall.
+- **Resolution helps the ball a little, not people.** 1280 raises ball recall by 5–8
+  points, but McNemar's test cannot rule out chance at this sample size (38 and 28
+  balls changed outcome). Person recall does not move. The dominant person failure is
+  occlusion, and more pixels do not fix that.
+- **Resolution costs precision.** False positives roughly double for people.
+- **Many "false positives" are labeling gaps.** 37% of sampled errors are real
+  people (staff, substitutes) that the dataset never labeled.
 
-## Design decisions
+**Caveats.** The test split was evaluated with the shipped random split. The 15 test
+images with a near-duplicate in dev were not removed, so test numbers are slightly
+optimistic (`LEAKAGE.md`). Table 1 labels are AI-assigned and not yet human-verified.
+Details: `RESULTS.md`, `TAXONOMY.md`, `RESOLUTION.md`, `LEAKAGE.md`.
+
+## Design notes
 
 - **Metric — per-class recall (plus miss/false-positive counts).** The project
   asks *what the detector misses and why*, so recall is the natural headline, and
@@ -110,12 +197,3 @@ ball-near-feet, frame-edge, distant player, tiny ball) are actually separable.
 Changing the dataset is permitted; it is disclosed in our check-in. The original
 0% ball result on the old footage is what motivated the switch.
 
-## Repo layout
-
-```
-src/evaluate_baseline.py           # inference + IoU matching + recall, writes results JSON
-scripts/download_data.py           # pulls the Roboflow dataset (env-overridable)
-results/baseline_valid_ojdzs.json  # current measured baseline (ojdzs, imgsz 640)
-requirements.txt .gitignore
-datasets/                          # downloaded data (git-ignored)
-```
