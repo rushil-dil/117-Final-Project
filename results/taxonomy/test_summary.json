@@ -1,0 +1,325 @@
+{
+  "model": "yolo11n.pt",
+  "dataset": "football-players-ball-ojdzs",
+  "split": "test",
+  "num_images": 148,
+  "conf": 0.25,
+  "iou_thresholds": {
+    "person": 0.5,
+    "ball": 0.3
+  },
+  "device": "cpu",
+  "taxonomy_thresholds": {
+    "loc_iou_min": 0.1,
+    "occlusion_frac": 0.3,
+    "edge_px": 2.0,
+    "small_person_h": 50.0,
+    "tiny_ball_px": 12.0
+  },
+  "miss_priority": {
+    "person": [
+      "wrong_class",
+      "localization",
+      "occluded",
+      "edge",
+      "small",
+      "other"
+    ],
+    "ball": [
+      "wrong_class",
+      "localization",
+      "near_player",
+      "edge",
+      "tiny",
+      "other"
+    ]
+  },
+  "fp_priority": [
+    "duplicate",
+    "localization",
+    "background"
+  ],
+  "by_imgsz": {
+    "640": {
+      "person": {
+        "gt": 1947,
+        "matched": 1734,
+        "misses": 213,
+        "fp": 189,
+        "recall": 0.8906,
+        "miss_categories": {
+          "wrong_class": 0,
+          "localization": 87,
+          "occluded": 48,
+          "edge": 19,
+          "small": 20,
+          "other": 39
+        },
+        "miss_sub_threshold": {
+          "wrong_class": 0,
+          "localization": 58,
+          "occluded": 19,
+          "edge": 15,
+          "small": 20,
+          "other": 33
+        },
+        "fp_categories": {
+          "duplicate": 8,
+          "localization": 45,
+          "background": 136
+        }
+      },
+      "ball": {
+        "gt": 115,
+        "matched": 21,
+        "misses": 94,
+        "fp": 6,
+        "recall": 0.1826,
+        "miss_categories": {
+          "wrong_class": 0,
+          "localization": 0,
+          "near_player": 83,
+          "edge": 0,
+          "tiny": 0,
+          "other": 11
+        },
+        "miss_sub_threshold": {
+          "wrong_class": 0,
+          "localization": 0,
+          "near_player": 23,
+          "edge": 0,
+          "tiny": 0,
+          "other": 11
+        },
+        "fp_categories": {
+          "duplicate": 0,
+          "localization": 0,
+          "background": 6
+        }
+      }
+    },
+    "960": {
+      "person": {
+        "gt": 1947,
+        "matched": 1751,
+        "misses": 196,
+        "fp": 356,
+        "recall": 0.8993,
+        "miss_categories": {
+          "wrong_class": 0,
+          "localization": 96,
+          "occluded": 47,
+          "edge": 13,
+          "small": 13,
+          "other": 27
+        },
+        "miss_sub_threshold": {
+          "wrong_class": 0,
+          "localization": 68,
+          "occluded": 19,
+          "edge": 10,
+          "small": 11,
+          "other": 24
+        },
+        "fp_categories": {
+          "duplicate": 8,
+          "localization": 84,
+          "background": 264
+        }
+      },
+      "ball": {
+        "gt": 115,
+        "matched": 34,
+        "misses": 81,
+        "fp": 18,
+        "recall": 0.2957,
+        "miss_categories": {
+          "wrong_class": 0,
+          "localization": 0,
+          "near_player": 71,
+          "edge": 0,
+          "tiny": 0,
+          "other": 10
+        },
+        "miss_sub_threshold": {
+          "wrong_class": 0,
+          "localization": 0,
+          "near_player": 38,
+          "edge": 0,
+          "tiny": 0,
+          "other": 10
+        },
+        "fp_categories": {
+          "duplicate": 0,
+          "localization": 0,
+          "background": 18
+        }
+      }
+    },
+    "1280": {
+      "person": {
+        "gt": 1947,
+        "matched": 1724,
+        "misses": 223,
+        "fp": 458,
+        "recall": 0.8855,
+        "miss_categories": {
+          "wrong_class": 0,
+          "localization": 107,
+          "occluded": 44,
+          "edge": 12,
+          "small": 20,
+          "other": 40
+        },
+        "miss_sub_threshold": {
+          "wrong_class": 0,
+          "localization": 81,
+          "occluded": 13,
+          "edge": 10,
+          "small": 19,
+          "other": 36
+        },
+        "fp_categories": {
+          "duplicate": 6,
+          "localization": 68,
+          "background": 384
+        }
+      },
+      "ball": {
+        "gt": 115,
+        "matched": 27,
+        "misses": 88,
+        "fp": 16,
+        "recall": 0.2348,
+        "miss_categories": {
+          "wrong_class": 0,
+          "localization": 0,
+          "near_player": 73,
+          "edge": 0,
+          "tiny": 0,
+          "other": 15
+        },
+        "miss_sub_threshold": {
+          "wrong_class": 0,
+          "localization": 0,
+          "near_player": 42,
+          "edge": 0,
+          "tiny": 0,
+          "other": 15
+        },
+        "fp_categories": {
+          "duplicate": 0,
+          "localization": 0,
+          "background": 16
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "640->960": {
+      "person": {
+        "fixed": {
+          "wrong_class": 0,
+          "localization": 34,
+          "occluded": 9,
+          "edge": 6,
+          "small": 10,
+          "other": 19
+        },
+        "introduced": {
+          "wrong_class": 0,
+          "localization": 37,
+          "occluded": 7,
+          "edge": 0,
+          "small": 3,
+          "other": 14
+        },
+        "fixed_total": 78,
+        "introduced_total": 61,
+        "recall_change": 0.0087,
+        "recall_change_ci95": [
+          -0.0026,
+          0.0194
+        ]
+      },
+      "ball": {
+        "fixed": {
+          "wrong_class": 0,
+          "localization": 0,
+          "near_player": 14,
+          "edge": 0,
+          "tiny": 0,
+          "other": 4
+        },
+        "introduced": {
+          "wrong_class": 0,
+          "localization": 0,
+          "near_player": 2,
+          "edge": 0,
+          "tiny": 0,
+          "other": 3
+        },
+        "fixed_total": 18,
+        "introduced_total": 5,
+        "recall_change": 0.113,
+        "recall_change_ci95": [
+          0.0342,
+          0.1897
+        ]
+      }
+    },
+    "640->1280": {
+      "person": {
+        "fixed": {
+          "wrong_class": 0,
+          "localization": 32,
+          "occluded": 8,
+          "edge": 8,
+          "small": 8,
+          "other": 23
+        },
+        "introduced": {
+          "wrong_class": 0,
+          "localization": 45,
+          "occluded": 6,
+          "edge": 1,
+          "small": 10,
+          "other": 27
+        },
+        "fixed_total": 79,
+        "introduced_total": 89,
+        "recall_change": -0.0051,
+        "recall_change_ci95": [
+          -0.0201,
+          0.0097
+        ]
+      },
+      "ball": {
+        "fixed": {
+          "wrong_class": 0,
+          "localization": 0,
+          "near_player": 12,
+          "edge": 0,
+          "tiny": 0,
+          "other": 5
+        },
+        "introduced": {
+          "wrong_class": 0,
+          "localization": 0,
+          "near_player": 2,
+          "edge": 0,
+          "tiny": 0,
+          "other": 9
+        },
+        "fixed_total": 17,
+        "introduced_total": 11,
+        "recall_change": 0.0522,
+        "recall_change_ci95": [
+          -0.036,
+          0.1391
+        ]
+      }
+    }
+  },
+  "generated_utc": "2026-11-23T11:19:35+00:00"
+}
