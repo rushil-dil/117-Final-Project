@@ -1,0 +1,41 @@
+{
+  "split": "test",
+  "source": "results/recall_by_size_test.boxes.csv",
+  "test": "exact two-sided McNemar (binomial on discordant boxes), alpha 0.05",
+  "person": {
+    "gt": 1947,
+    "recall_640": 0.8906,
+    "recall_640_ci95": [
+      0.876,
+      0.9037
+    ],
+    "recall_1280": 0.8855,
+    "recall_1280_ci95": [
+      0.8706,
+      0.8989
+    ],
+    "recall_change_pts": -0.51,
+    "fixed": 79,
+    "introduced": 89,
+    "mcnemar_exact_p": 0.4876,
+    "significant_at_0.05": false
+  },
+  "ball": {
+    "gt": 115,
+    "recall_640": 0.1826,
+    "recall_640_ci95": [
+      0.1227,
+      0.2631
+    ],
+    "recall_1280": 0.2348,
+    "recall_1280_ci95": [
+      0.1667,
+      0.32
+    ],
+    "recall_change_pts": 5.22,
+    "fixed": 17,
+    "introduced": 11,
+    "mcnemar_exact_p": 0.3449,
+    "significant_at_0.05": false
+  }
+}

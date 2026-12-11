@@ -64,9 +64,11 @@ visual that explains *why* the ball fails. Data: `results/recall_by_size_*.csv`.
 
 1. **The ball is the real failure.** ~80% of balls are missed, because almost every
    ball is <20px. Person detection is already good.
-2. **Resolution helps the ball, not people.** 1280 lifts ball recall +5–8 pts
-   (confirms "too few pixels" is a real cause) but does ~nothing for people, whose
-   main failure is **occlusion** — not a pixel problem.
+2. **Resolution helps the ball a little, not people.** 1280 lifts ball recall +5–8
+   pts (consistent with "too few pixels" being a cause), but the change is **not
+   statistically significant** (exact McNemar p = 0.14 dev / 0.34 test;
+   `results/significance_{valid,test}.json`). It does ~nothing for people, whose
+   main failure is **occlusion**, not a pixel problem.
 3. **Resolution is not free.** False positives roughly double (person) / 3–7× (ball)
    at 1280.
 4. **The false-positive count is misleading.** ~37% of "false positives" are the
@@ -94,6 +96,7 @@ python3 scripts/make_montage.py --errors results/errors_valid_640 --sample 150 -
 python3 scripts/apply_labels.py                         # Table 1 tally
 python3 src/compare_resolution.py --split valid         # Table 2 (use --split test too)
 python3 src/recall_by_size.py --split valid             # the plot
+python3 src/significance.py --split valid               # McNemar test (use --split test too)
 python3 scripts/check_leakage.py                        # leakage check
 ```
 
